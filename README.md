@@ -8,6 +8,11 @@ Most of my recent work revolves around:
 
 `RAG` · `AI Agents` · `Structured Outputs` · `FastAPI` · `PostgreSQL` · `Docker` · `Next.js`
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/wrapped-dark.svg">
+  <img src="./assets/wrapped-light.svg" width="100%" alt="Fikri's GitHub Wrapped: commits, streaks, best month and day, stars, and top languages this year">
+</picture>
+
 ---
 
 ## 🧠 What I'm into right now
@@ -137,4 +142,4 @@ Things I'm looking at:
 ## 🌐 Find me
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Ahmad_Fikri-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/amdfikriasq/)
-[![Portfolio](https://img.shields.io/badge/Portfolio-amdfikriasq.vercel.app-black?logo=vercel)](https://amdfikriasq.vercel.app
+[![Portfolio](https://img.shields.io/badge/Portfolio-amdfikriasq.vercel.app-black?logo=vercel)](https://amdfikriasq.vercel.app)
