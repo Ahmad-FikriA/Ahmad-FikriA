@@ -35,64 +35,77 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 async function gql(query, variables) {
-  const res = await fetch("https://api.github.com/graphql", {
-    method: "POST",
-    headers: { Authorization: `bearer ${TOKEN}`, "Content-Type": "application/json", "User-Agent": "profile-wrapped" },
-    body: JSON.stringify({ query, variables }),
-  });
+  let res;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      res = await fetch("https://api.github.com/graphql", {
+        method: "POST",
+        headers: { Authorization: `bearer ${TOKEN}`, "Content-Type": "application/json", "User-Agent": "profile-wrapped" },
+        body: JSON.stringify({ query, variables }),
+      });
+      if (res.status < 500) break;
+    } catch (err) {
+      if (attempt >= 3) throw err;
+    }
+    if (attempt >= 3) break;
+    await new Promise((r) => setTimeout(r, 2000 * attempt));
+  }
   const json = await res.json();
   if (!res.ok || json.errors) throw new Error(JSON.stringify(json.errors ?? json));
   return json.data;
 }
 
-// Commit dates (author's local date) for YEAR via the search API, deduped by sha.
-// Searches month by month to stay under the 1,000-results-per-query limit.
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Commit dates for YEAR, read from the default-branch history of every repo the
+// user owns or has committed to, filtered by the user's account ID. Which repos
+// count depends on the token: the Actions token sees public repos only, a
+// personal token with repo scope also sees private ones (only totals are shown).
+// (The commit search API isn't used: with the Actions token it ignores the
+// author filter and is heavily rate-limited.)
+async function fetchCommitDays(from, to) {
+  const { user } = await gql(
+    `query($login: String!) {
+      user(login: $login) {
+        id
+        owned: repositories(first: 100, ownerAffiliations: OWNER, isFork: false) { nodes { nameWithOwner } }
+        contributed: repositoriesContributedTo(first: 100, contributionTypes: [COMMIT], includeUserRepositories: false) { nodes { nameWithOwner } }
+      }
+    }`,
+    { login: LOGIN },
+  );
+  const repoNames = new Set([
+    ...user.owned.nodes.map((r) => r.nameWithOwner),
+    ...user.contributed.nodes.map((r) => r.nameWithOwner),
+  ]);
 
-// The search API allows ~30 requests a minute and rate-limits bursts, so space
-// requests out and wait it out when GitHub asks us to slow down.
-async function searchCommits(url) {
-  for (let attempt = 1; attempt <= 5; attempt++) {
-    await sleep(2500);
-    const res = await fetch(url, {
-      headers: { Authorization: `bearer ${TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "profile-wrapped" },
-    });
-    if (res.ok) return res.json();
-    if (res.status !== 403 && res.status !== 429) {
-      throw new Error(`Commit search failed: ${res.status} ${await res.text()}`);
-    }
-    const retryAfter = Number(res.headers.get("retry-after"));
-    const reset = Number(res.headers.get("x-ratelimit-reset"));
-    const waitMs = retryAfter
-      ? retryAfter * 1000
-      : reset && res.headers.get("x-ratelimit-remaining") === "0"
-        ? Math.max(reset * 1000 - Date.now(), 0) + 1000
-        : 60_000 * attempt;
-    console.warn(`Rate limited (${res.status}); waiting ${Math.round(waitMs / 1000)}s`);
-    await sleep(waitMs);
-  }
-  throw new Error("Commit search failed: still rate limited after 5 attempts");
-}
-
-async function fetchCommitDays(to) {
   const perDay = new Map();
   const seen = new Set();
-  for (let m = 0; m < 12; m++) {
-    const start = new Date(Date.UTC(YEAR, m, 1));
-    if (start > to) break;
-    const end = new Date(Date.UTC(YEAR, m + 1, 0));
-    const range = `${start.toISOString().slice(0, 10)}..${end.toISOString().slice(0, 10)}`;
-    for (let page = 1; page <= 10; page++) {
-      const url = `https://api.github.com/search/commits?q=${encodeURIComponent(`author:${LOGIN} author-date:${range}`)}&per_page=100&page=${page}`;
-      const { items } = await searchCommits(url);
-      for (const c of items) {
-        if (seen.has(c.sha)) continue;
-        seen.add(c.sha);
-        const date = c.commit.author.date.slice(0, 10);
+  for (const nameWithOwner of repoNames) {
+    const [owner, name] = nameWithOwner.split("/");
+    let cursor = null;
+    do {
+      const data = await gql(
+        `query($owner: String!, $name: String!, $author: ID!, $since: GitTimestamp!, $until: GitTimestamp!, $cursor: String) {
+          repository(owner: $owner, name: $name) {
+            defaultBranchRef { target { ... on Commit {
+              history(first: 100, after: $cursor, author: { id: $author }, since: $since, until: $until) {
+                pageInfo { hasNextPage endCursor }
+                nodes { oid authoredDate }
+              }
+            } } }
+          }
+        }`,
+        { owner, name, author: user.id, since: from.toISOString(), until: to.toISOString(), cursor },
+      );
+      const history = data.repository?.defaultBranchRef?.target?.history;
+      if (!history) break;
+      for (const c of history.nodes) {
+        if (seen.has(c.oid)) continue;
+        seen.add(c.oid);
+        const date = c.authoredDate.slice(0, 10);
         perDay.set(date, (perDay.get(date) ?? 0) + 1);
       }
-      if (items.length < 100) break;
-    }
+      cursor = history.pageInfo.hasNextPage ? history.pageInfo.endCursor : null;
+    } while (cursor);
   }
   return perDay;
 }
@@ -149,7 +162,7 @@ async function fetchStats() {
   // GitHub can report 0 on the contribution graph even when commits exist
   // (e.g. the graph is hidden for the account). Fall back to counting commits.
   if (total === 0) {
-    const perDay = await fetchCommitDays(to);
+    const perDay = await fetchCommitDays(from, to);
     days = [];
     for (let d = new Date(from); d <= to; d.setUTCDate(d.getUTCDate() + 1)) {
       const date = d.toISOString().slice(0, 10);
