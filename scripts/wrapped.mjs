@@ -47,6 +47,33 @@ async function gql(query, variables) {
 
 // Commit dates (author's local date) for YEAR via the search API, deduped by sha.
 // Searches month by month to stay under the 1,000-results-per-query limit.
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// The search API allows ~30 requests a minute and rate-limits bursts, so space
+// requests out and wait it out when GitHub asks us to slow down.
+async function searchCommits(url) {
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    await sleep(2500);
+    const res = await fetch(url, {
+      headers: { Authorization: `bearer ${TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "profile-wrapped" },
+    });
+    if (res.ok) return res.json();
+    if (res.status !== 403 && res.status !== 429) {
+      throw new Error(`Commit search failed: ${res.status} ${await res.text()}`);
+    }
+    const retryAfter = Number(res.headers.get("retry-after"));
+    const reset = Number(res.headers.get("x-ratelimit-reset"));
+    const waitMs = retryAfter
+      ? retryAfter * 1000
+      : reset && res.headers.get("x-ratelimit-remaining") === "0"
+        ? Math.max(reset * 1000 - Date.now(), 0) + 1000
+        : 60_000 * attempt;
+    console.warn(`Rate limited (${res.status}); waiting ${Math.round(waitMs / 1000)}s`);
+    await sleep(waitMs);
+  }
+  throw new Error("Commit search failed: still rate limited after 5 attempts");
+}
+
 async function fetchCommitDays(to) {
   const perDay = new Map();
   const seen = new Set();
@@ -57,11 +84,7 @@ async function fetchCommitDays(to) {
     const range = `${start.toISOString().slice(0, 10)}..${end.toISOString().slice(0, 10)}`;
     for (let page = 1; page <= 10; page++) {
       const url = `https://api.github.com/search/commits?q=${encodeURIComponent(`author:${LOGIN} author-date:${range}`)}&per_page=100&page=${page}`;
-      const res = await fetch(url, {
-        headers: { Authorization: `bearer ${TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "profile-wrapped" },
-      });
-      if (!res.ok) throw new Error(`Commit search failed: ${res.status} ${await res.text()}`);
-      const { items } = await res.json();
+      const { items } = await searchCommits(url);
       for (const c of items) {
         if (seen.has(c.sha)) continue;
         seen.add(c.sha);
