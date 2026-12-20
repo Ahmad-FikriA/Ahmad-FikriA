@@ -20,8 +20,8 @@
 @media (prefers-reduced-motion:reduce){.fade,.grow,.sweep,.pop,.dot,.ring{animation:none!important}}</style>
 <defs><clipPath id="c"><rect x="8" y="8" width="209" height="112" rx="26"/></clipPath></defs>
 <g clip-path="url(#c)">
-<rect x="8" y="8" width="209" height="112" fill="#faf8f3"/>
-<g transform="translate(8 8)"><text class="f-mono5" x="22" y="40" font-size="11" fill="#6f6c66" letter-spacing="1.5">LINKEDIN</text><circle cx="175" cy="34" r="15" fill="#f2ede3"/><path d="M 170.5 38.5 L 179.5 29.5 M 172 29.5 L 179.5 29.5 L 179.5 37" stroke="#1a1a1a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text class="f-sans7" x="22" y="84" font-size="14" fill="#1a1a1a">in/amdfikriasq</text></g>
+<rect x="8" y="8" width="209" height="112" fill="#f7f5f0"/>
+<g transform="translate(8 8)"><text class="f-mono5" x="22" y="40" font-size="11" fill="#6c6a64" letter-spacing="1.5">LINKEDIN</text><circle cx="175" cy="34" r="15" fill="#efece5"/><path d="M 170.5 38.5 L 179.5 29.5 M 172 29.5 L 179.5 29.5 L 179.5 37" stroke="#141414" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text class="f-sans7" x="22" y="84" font-size="14" fill="#141414">in/amdfikriasq</text></g>
 </g>
-<rect x="8.5" y="8.5" width="208" height="111" rx="25.5" fill="none" stroke="#d5d2c8"/>
+<rect x="8.5" y="8.5" width="208" height="111" rx="25.5" fill="none" stroke="#dedad1"/>
 </svg>
