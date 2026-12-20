@@ -1,0 +1,15 @@
+{
+  "name": "profile-cards",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/index.mjs",
+    "offline": "node src/index.mjs --offline"
+  },
+  "dependencies": {
+    "@fontsource/dm-serif-display": "5.3.1",
+    "@fontsource/geist-mono": "5.3.1",
+    "@fontsource/plus-jakarta-sans": "5.3.1",
+    "subset-font": "2.10.0"
+  }
+}

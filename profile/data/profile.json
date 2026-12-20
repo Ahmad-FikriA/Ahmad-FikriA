@@ -1,0 +1,66 @@
+{
+  "login": "Ahmad-FikriA",
+  "name": { "first": "Ahmad Fikri", "last": "Assidiq", "short": "Fikri" },
+  "role": "Full-Stack Developer · AI Engineer in progress",
+  "tagline": "I build software that mixes LLMs, backend engineering and real-world workflows.",
+  "location": "Indonesia",
+  "status": "Open to work",
+  "chips": ["Informatics @ UNTIRTA", "Ex-intern @ Krakatau Tirta Industri"],
+  "portfolio": { "repo": "Ahmad-FikriA/portfolio-nextjs", "path": "lib/profile.ts" },
+  "links": {
+    "website": "https://amdfikriasq.vercel.app",
+    "linkedin": "https://www.linkedin.com/in/amdfikriasq/",
+    "github": "https://github.com/Ahmad-FikriA",
+    "email": "fikria0605@gmail.com"
+  },
+  "now": {
+    "title": "Researching how context provisioning shapes LLM systems",
+    "topics": [
+      "Static context injection",
+      "Retrieval-based selection",
+      "Progressive disclosure",
+      "Token consumption",
+      "Task success rate",
+      "Cost / latency trade-offs"
+    ]
+  },
+  "projects": [
+    {
+      "key": "enquiry-studio",
+      "title": "Enquiry Studio",
+      "description": "Human-in-the-loop AI workflow that turns inbound business enquiries into validated, CRM-matched records.",
+      "tags": ["Structured outputs", "Idempotency", "Audit trails"],
+      "badge": "Repo",
+      "href": "https://github.com/Ahmad-FikriA/beda-ai-enquiry-system"
+    },
+    {
+      "key": "resbot",
+      "title": "ResBot",
+      "description": "Bilingual RAG assistant that answers HR questions from internal documents, with citations and guardrails.",
+      "tags": ["RAG", "FastAPI", "PostgreSQL"],
+      "badge": "Repo",
+      "href": "https://github.com/Ahmad-FikriA/hr-chatbot"
+    },
+    {
+      "key": "mantis",
+      "title": "MANTIS",
+      "description": "Industrial maintenance platform for field technicians: GPS-verified work orders, QR scanning, SAP sync.",
+      "tags": ["Flutter", "Express.js", "Docker"],
+      "badge": "In production",
+      "href": "https://amdfikriasq.vercel.app/portfolio/mobile-kti"
+    },
+    {
+      "key": "alfikri-motor",
+      "title": "Alfikri Motor",
+      "description": "Digital showroom for a local used-car business, with a searchable catalog and admin workflows.",
+      "tags": ["Next.js", "Prisma", "PostgreSQL"],
+      "badge": "Live",
+      "href": "https://alfikri-motor.vercel.app"
+    }
+  ],
+  "stack": [
+    { "category": "AI / Backend", "items": ["Python", "FastAPI", "LangChain", "RAG", "PostgreSQL", "Docker"] },
+    { "category": "Web", "items": ["TypeScript", "Next.js", "React", "Node.js", "Express.js", "Laravel"] },
+    { "category": "Mobile / Platform", "items": ["Flutter", "Dart", "Firebase", "Supabase", "MySQL", "Git"] }
+  ]
+}

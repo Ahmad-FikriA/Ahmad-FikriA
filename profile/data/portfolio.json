@@ -1,0 +1,146 @@
+{
+  "education": [
+    {
+      "institution": "Universitas Sultan Ageng Tirtayasa",
+      "program": "Informatics Undergraduate",
+      "period": "Aug 2023 — Present",
+      "detail": "GPA 3.77 / 4.00",
+      "courses": [
+        "Object-Oriented Programming",
+        "Artificial Intelligence",
+        "Data Mining",
+        "DBMS",
+        "Web Programming"
+      ]
+    }
+  ],
+  "workExperience": [
+    {
+      "company": "Krakatau Tirta Industri",
+      "role": "Fullstack Developer",
+      "employmentType": "Internship",
+      "period": "Feb 2026 — Jun 2026",
+      "technologies": [
+        "Flutter",
+        "Express.js",
+        "MySQL",
+        "Firebase Cloud Messaging",
+        "Docker"
+      ],
+      "achievements": [
+        "Architected MANTIS, a cross-platform maintenance ecosystem for the PPHSE Division that digitized and streamlined field workflows.",
+        "Digitized 5,000+ paper work orders (SPK), improving real-time access to field data and reducing operational overhead.",
+        "Designed the database and production architecture, migrating the system to Docker-managed servers for stable deployment.",
+        "Built synchronization between SAP and MANTIS, plus GPS validation, QR scanning, and real-time Firebase notifications."
+      ]
+    },
+    {
+      "company": "Krakatau Information Technology",
+      "role": "Fullstack Developer",
+      "employmentType": "Internship",
+      "period": "Jan 2026 — Feb 2026",
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "PostgreSQL"
+      ],
+      "achievements": [
+        "Designed and developed internal web applications for the Digital Transformation Division.",
+        "Implemented role-based access control with configurable roles and permissions to strengthen application security management."
+      ]
+    },
+    {
+      "company": "Freelance Client",
+      "role": "Fullstack Developer",
+      "employmentType": "Freelance",
+      "period": "Jan 2026 — Mar 2026",
+      "technologies": [
+        "Node.js",
+        "PostgreSQL",
+        "Discord API"
+      ],
+      "achievements": [
+        "Developed and deployed a Discord middleman bot for Roblox-game-asset transactions in an active 1,663-member server.",
+        "Integrated Orderkuota QRIS payments by reverse-engineering endpoints to generate static QR codes directly in Discord.",
+        "Eliminated idempotency and race-condition failures in concurrent payments, processing IDR 10,000,000+ with zero post-launch incidents."
+      ]
+    },
+    {
+      "company": "Freelance Client",
+      "role": "Fullstack Developer",
+      "employmentType": "Freelance",
+      "period": "Jul 2025 — Sep 2025",
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "React",
+        "Roblox API"
+      ],
+      "achievements": [
+        "Built a Roblox game top-up platform integrated with Duitku Payment Gateway, completing 50+ real-money transactions without double charges.",
+        "Added real-time Roblox player validation and idempotency safeguards to resolve race conditions in concurrent checkout flows."
+      ]
+    }
+  ],
+  "skillGroups": [
+    {
+      "category": "AI Engineering",
+      "skills": [
+        "Python",
+        "RAG",
+        "Prompt Engineering",
+        "LLM Integration",
+        "LangChain",
+        "Vector DB"
+      ]
+    },
+    {
+      "category": "Languages & Frameworks",
+      "skills": [
+        "JavaScript",
+        "TypeScript",
+        "PHP",
+        "Dart",
+        "Node.js",
+        "Express.js",
+        "React",
+        "Next.js",
+        "Laravel",
+        "Flutter"
+      ]
+    },
+    {
+      "category": "Databases & Cloud",
+      "skills": [
+        "MySQL",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "category": "Tools & Infrastructure",
+      "skills": [
+        "Docker",
+        "Git",
+        "Claude Code"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Software Engineering Principles in Python",
+      "provider": "DataCamp",
+      "year": "2026"
+    },
+    {
+      "title": "AI Engineer for Developers Associate",
+      "provider": "DataCamp",
+      "year": "2026"
+    },
+    {
+      "title": "Developing LLM Applications with LangChain",
+      "provider": "DataCamp",
+      "year": "2026"
+    }
+  ]
+}
