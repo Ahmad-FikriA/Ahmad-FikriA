@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="610" viewBox="0 0 960 610" role="img" aria-labelledby="title desc">
   <title id="title">Fikri&#39;s 2026 GitHub Wrapped</title>
-  <desc id="desc">792 commits in 2026. Longest streak 14 days. Best month March. Best day Monday. 1 stars across 14 public repos.</desc>
+  <desc id="desc">235 commits in 2026. Longest streak 7 days. Best month April. Best day Tuesday. 1 stars across 14 public repos.</desc>
   <style>
     .seg { transform-box: fill-box; transform-origin: left; transform: scaleX(0); animation: seg 6s linear infinite; }
     @keyframes seg { 0% { transform: scaleX(0); } 20% { transform: scaleX(1); } 100% { transform: scaleX(1); } }
@@ -35,39 +35,39 @@
   <!-- Contributions -->
   <rect x="40" y="262" width="420" height="236" rx="14" fill="#f2ede3" stroke="#d5d2c8"/>
   <text x="64" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4" fill="#6f6c66">COMMITS IN 2026</text>
-  <text x="62" y="362" font-family="Georgia, 'Times New Roman', serif" font-size="64" fill="#1a1a1a">792</text>
-  <rect class="bar" style="animation-delay:0.3s" x="64.0" y="441.9" width="23.7" height="20.1" rx="2" fill="#1a1a1a"/>
-        <text x="75.8" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">J</text><rect class="bar" style="animation-delay:0.35s" x="95.7" y="421.3" width="23.7" height="40.7" rx="2" fill="#1a1a1a"/>
-        <text x="107.5" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">F</text><rect class="bar" style="animation-delay:0.4s" x="127.3" y="390.0" width="23.7" height="72.0" rx="2" fill="#ff4d1c"/>
-        <text x="139.2" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">M</text><rect class="bar" style="animation-delay:0.45s" x="159.0" y="407.8" width="23.7" height="54.2" rx="2" fill="#1a1a1a"/>
-        <text x="170.8" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">A</text><rect class="bar" style="animation-delay:0.5s" x="190.7" y="412.4" width="23.7" height="49.6" rx="2" fill="#1a1a1a"/>
-        <text x="202.5" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">M</text><rect class="bar" style="animation-delay:0.55s" x="222.3" y="436.8" width="23.7" height="25.2" rx="2" fill="#1a1a1a"/>
-        <text x="234.2" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">J</text><rect class="bar" style="animation-delay:0.6000000000000001s" x="254.0" y="418.5" width="23.7" height="43.5" rx="2" fill="#1a1a1a"/>
-        <text x="265.8" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">J</text><rect class="bar" style="animation-delay:0.65s" x="285.7" y="443.3" width="23.7" height="18.7" rx="2" fill="#1a1a1a"/>
-        <text x="297.5" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">A</text><rect class="bar" style="animation-delay:0.7s" x="317.3" y="456.9" width="23.7" height="5.1" rx="2" fill="#1a1a1a"/>
-        <text x="329.2" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">S</text><rect class="bar" style="animation-delay:0.75s" x="349.0" y="450.3" width="23.7" height="11.7" rx="2" fill="#1a1a1a"/>
-        <text x="360.8" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">O</text><rect class="bar" style="animation-delay:0.8s" x="380.7" y="436.3" width="23.7" height="25.7" rx="2" fill="#1a1a1a"/>
-        <text x="392.5" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">N</text><rect class="bar" style="animation-delay:0.8500000000000001s" x="412.3" y="458.3" width="23.7" height="3.7" rx="2" fill="#1a1a1a"/>
+  <text x="62" y="362" font-family="Georgia, 'Times New Roman', serif" font-size="64" fill="#1a1a1a">235</text>
+  <rect class="bar" style="animation-delay:0.3s" x="64.0" y="454.2" width="23.7" height="7.8" rx="2" fill="#1a1a1a"/>
+        <text x="75.8" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">J</text><rect class="bar" style="animation-delay:0.35s" x="95.7" y="457.1" width="23.7" height="4.9" rx="2" fill="#1a1a1a"/>
+        <text x="107.5" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">F</text><rect class="bar" style="animation-delay:0.4s" x="127.3" y="424.1" width="23.7" height="37.9" rx="2" fill="#1a1a1a"/>
+        <text x="139.2" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">M</text><rect class="bar" style="animation-delay:0.45s" x="159.0" y="390.0" width="23.7" height="72.0" rx="2" fill="#ff4d1c"/>
+        <text x="170.8" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">A</text><rect class="bar" style="animation-delay:0.5s" x="190.7" y="417.2" width="23.7" height="44.8" rx="2" fill="#1a1a1a"/>
+        <text x="202.5" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">M</text><rect class="bar" style="animation-delay:0.55s" x="222.3" y="426.0" width="23.7" height="36.0" rx="2" fill="#1a1a1a"/>
+        <text x="234.2" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">J</text><rect class="bar" style="animation-delay:0.6000000000000001s" x="254.0" y="459.0" width="23.7" height="3.0" rx="2" fill="#1a1a1a"/>
+        <text x="265.8" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">J</text><rect class="bar" style="animation-delay:0.65s" x="285.7" y="459.0" width="23.7" height="3.0" rx="2" fill="#1a1a1a"/>
+        <text x="297.5" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">A</text><rect class="bar" style="animation-delay:0.7s" x="317.3" y="452.3" width="23.7" height="9.7" rx="2" fill="#1a1a1a"/>
+        <text x="329.2" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">S</text><rect class="bar" style="animation-delay:0.75s" x="349.0" y="459.0" width="23.7" height="3.0" rx="2" fill="#1a1a1a"/>
+        <text x="360.8" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">O</text><rect class="bar" style="animation-delay:0.8s" x="380.7" y="452.3" width="23.7" height="9.7" rx="2" fill="#1a1a1a"/>
+        <text x="392.5" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">N</text><rect class="bar" style="animation-delay:0.8500000000000001s" x="412.3" y="458.1" width="23.7" height="3.9" rx="2" fill="#1a1a1a"/>
         <text x="424.2" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#6f6c66">D</text>
 
   <!-- Longest streak (accent card) -->
   <rect x="476" y="262" width="214" height="110" rx="14" fill="#ff4d1c"/>
   <text x="494" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4" fill="#1a1a1a">LONGEST STREAK</text>
-  <text x="494" y="338" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#1a1a1a">14</text>
-  <text x="550" y="338" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1a1a1a">days in a row</text>
-  <text x="494" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1" fill="#1a1a1a">CURRENT: 0 DAYS</text>
+  <text x="494" y="338" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#1a1a1a">7</text>
+  <text x="526" y="338" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1a1a1a">days in a row</text>
+  <text x="494" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1" fill="#1a1a1a">CURRENT: 1 DAY</text>
 
   <!-- Best month (inverted card) -->
   <rect x="706" y="262" width="214" height="110" rx="14" fill="#1a1a1a"/>
   <text x="724" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4" fill="#bbb9b0">BEST MONTH</text>
-  <text x="724" y="338" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#faf8f3">March</text>
-  <text x="724" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1" fill="#bbb9b0">154 COMMITS</text>
+  <text x="724" y="338" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#faf8f3">April</text>
+  <text x="724" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1" fill="#bbb9b0">74 COMMITS</text>
 
   <!-- Best day -->
   <rect x="476" y="388" width="214" height="110" rx="14" fill="#f2ede3" stroke="#d5d2c8"/>
   <text x="494" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4" fill="#6f6c66">BEST DAY</text>
-  <text x="494" y="464" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#1a1a1a">Monday</text>
-  <text x="494" y="484" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1" fill="#6f6c66">175 ON MONDAYS</text>
+  <text x="494" y="464" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#1a1a1a">Tuesday</text>
+  <text x="494" y="484" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1" fill="#6f6c66">46 ON TUESDAYS</text>
 
   <!-- Stars -->
   <rect x="706" y="388" width="214" height="110" rx="14" fill="#f2ede3" stroke="#d5d2c8"/>
@@ -78,9 +78,9 @@
 
   <!-- Languages -->
   <text x="40" y="520" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4" fill="#6f6c66">TOP LANGUAGES</text>
-  <text x="770" y="520" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4" fill="#6f6c66">UPDATED 2026-12-19</text>
+  <text x="770" y="520" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4" fill="#6f6c66">UPDATED 2026-12-20</text>
   <clipPath id="lang"><rect x="40" y="530" width="880" height="12" rx="6"/></clipPath>
-  <g clip-path="url(#lang)"><rect x="40.0" y="530" width="610.5" height="12" fill="#ff4d1c"/><rect x="652.5" y="530" width="75.1" height="12" fill="#1a1a1a"/><rect x="729.6" y="530" width="49.2" height="12" fill="#6f6c66"/><rect x="780.8" y="530" width="42.8" height="12" fill="#bbb9b0"/><rect x="825.6" y="530" width="36.0" height="12" fill="#d5d2c8"/><rect x="863.6" y="530" width="54.4" height="12" fill="#f2ede3"/></g>
+  <g clip-path="url(#lang)"><rect x="40.0" y="530" width="610.6" height="12" fill="#ff4d1c"/><rect x="652.6" y="530" width="75.1" height="12" fill="#1a1a1a"/><rect x="729.6" y="530" width="49.2" height="12" fill="#6f6c66"/><rect x="780.9" y="530" width="42.8" height="12" fill="#bbb9b0"/><rect x="825.6" y="530" width="36.0" height="12" fill="#d5d2c8"/><rect x="863.6" y="530" width="54.4" height="12" fill="#f2ede3"/></g>
   <rect x="40" y="554" width="8" height="8" rx="2" fill="#ff4d1c" stroke="#d5d2c8"/>
         <text x="54" y="562" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1a1a1a">JavaScript 70%</text><rect x="162" y="554" width="8" height="8" rx="2" fill="#1a1a1a" stroke="#d5d2c8"/>
         <text x="176" y="562" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1a1a1a">Python 9%</text><rect x="249" y="554" width="8" height="8" rx="2" fill="#6f6c66" stroke="#d5d2c8"/>
