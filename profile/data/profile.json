@@ -1,12 +1,22 @@
 {
   "login": "Ahmad-FikriA",
-  "name": { "first": "Ahmad Fikri", "last": "Assidiq", "short": "Fikri" },
+  "name": {
+    "first": "Ahmad Fikri",
+    "last": "Assidiq",
+    "short": "Fikri"
+  },
   "role": "Full-Stack Developer · AI Engineer in progress",
   "tagline": "I build software that mixes LLMs, backend engineering and real-world workflows.",
   "location": "Indonesia",
   "status": "Open to work",
-  "chips": ["Informatics @ UNTIRTA", "Ex-intern @ Krakatau Tirta Industri"],
-  "portfolio": { "repo": "Ahmad-FikriA/portfolio-nextjs", "path": "lib/profile.ts" },
+  "chips": [
+    "Informatics @ UNTIRTA",
+    "Ex-intern @ Krakatau Tirta Industri"
+  ],
+  "portfolio": {
+    "repo": "Ahmad-FikriA/portfolio-nextjs",
+    "path": "lib/profile.ts"
+  },
   "links": {
     "website": "https://amdfikriasq.vercel.app",
     "linkedin": "https://www.linkedin.com/in/amdfikriasq/",
@@ -29,7 +39,11 @@
       "key": "enquiry-studio",
       "title": "Enquiry Studio",
       "description": "Human-in-the-loop AI workflow that turns inbound business enquiries into validated, CRM-matched records.",
-      "tags": ["Structured outputs", "Idempotency", "Audit trails"],
+      "tags": [
+        "Structured outputs",
+        "Idempotency",
+        "Audit trails"
+      ],
       "badge": "Repo",
       "href": "https://github.com/Ahmad-FikriA/beda-ai-enquiry-system"
     },
@@ -37,7 +51,11 @@
       "key": "resbot",
       "title": "ResBot",
       "description": "Bilingual RAG assistant that answers HR questions from internal documents, with citations and guardrails.",
-      "tags": ["RAG", "FastAPI", "PostgreSQL"],
+      "tags": [
+        "RAG",
+        "FastAPI",
+        "PostgreSQL"
+      ],
       "badge": "Repo",
       "href": "https://github.com/Ahmad-FikriA/hr-chatbot"
     },
@@ -45,7 +63,11 @@
       "key": "mantis",
       "title": "MANTIS",
       "description": "Industrial maintenance platform for field technicians: GPS-verified work orders, QR scanning, SAP sync.",
-      "tags": ["Flutter", "Express.js", "Docker"],
+      "tags": [
+        "Flutter",
+        "Express.js",
+        "Docker"
+      ],
       "badge": "In production",
       "href": "https://amdfikriasq.vercel.app/portfolio/mobile-kti"
     },
@@ -53,14 +75,105 @@
       "key": "alfikri-motor",
       "title": "Alfikri Motor",
       "description": "Digital showroom for a local used-car business, with a searchable catalog and admin workflows.",
-      "tags": ["Next.js", "Prisma", "PostgreSQL"],
+      "tags": [
+        "Next.js",
+        "Prisma",
+        "PostgreSQL"
+      ],
       "badge": "Live",
       "href": "https://alfikri-motor.vercel.app"
     }
   ],
   "stack": [
-    { "category": "AI / Backend", "items": ["Python", "FastAPI", "LangChain", "RAG", "PostgreSQL", "Docker"] },
-    { "category": "Web", "items": ["TypeScript", "Next.js", "React", "Node.js", "Express.js", "Laravel"] },
-    { "category": "Mobile / Platform", "items": ["Flutter", "Dart", "Firebase", "Supabase", "MySQL", "Git"] }
+    {
+      "category": "AI / Backend",
+      "items": [
+        {
+          "name": "Python",
+          "icon": "python"
+        },
+        {
+          "name": "FastAPI",
+          "icon": "fastapi"
+        },
+        {
+          "name": "LangChain",
+          "icon": "langchain"
+        },
+        {
+          "name": "PostgreSQL",
+          "icon": "postgresql"
+        },
+        {
+          "name": "Docker",
+          "icon": "docker"
+        },
+        {
+          "name": "Claude Code",
+          "icon": "claude"
+        }
+      ]
+    },
+    {
+      "category": "Web",
+      "items": [
+        {
+          "name": "TypeScript",
+          "icon": "typescript"
+        },
+        {
+          "name": "Next.js",
+          "icon": "nextjs"
+        },
+        {
+          "name": "React",
+          "icon": "react"
+        },
+        {
+          "name": "Node.js",
+          "icon": "nodejs"
+        },
+        {
+          "name": "Express",
+          "icon": "expressjs"
+        },
+        {
+          "name": "Laravel",
+          "icon": "laravel"
+        }
+      ]
+    },
+    {
+      "category": "Mobile / Platform",
+      "items": [
+        {
+          "name": "Flutter",
+          "icon": "flutter"
+        },
+        {
+          "name": "Dart",
+          "icon": "dart"
+        },
+        {
+          "name": "Firebase",
+          "icon": "firebase"
+        },
+        {
+          "name": "Supabase",
+          "icon": "supabase"
+        },
+        {
+          "name": "MySQL",
+          "icon": "mysql",
+          "darkRecolor": {
+            "#00546b": "#5fb0c8"
+          }
+        },
+        {
+          "name": "Git",
+          "icon": "git"
+        }
+      ]
+    }
   ]
 }

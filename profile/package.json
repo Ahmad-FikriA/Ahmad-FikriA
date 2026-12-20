@@ -10,6 +10,7 @@
     "@fontsource/dm-serif-display": "5.3.1",
     "@fontsource/geist-mono": "5.3.1",
     "@fontsource/plus-jakarta-sans": "5.3.1",
-    "subset-font": "2.10.0"
+    "subset-font": "2.10.0",
+    "tech-stack-icons": "3.7.10"
   }
 }

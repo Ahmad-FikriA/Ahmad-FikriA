@@ -58,9 +58,10 @@ async function fetchGitHub(login, year) {
   // Commits: default-branch history of every repo the token can see, filtered by
   // account ID. The Actions token sees public repos; a personal token sees private
   // ones too (only totals are shown, never names).
+  // Repos the token can't open come back as null entries; skip them.
   const repoNames = new Set([
-    ...user.repositories.nodes.map((r) => r.nameWithOwner),
-    ...user.repositoriesContributedTo.nodes.map((r) => r.nameWithOwner),
+    ...user.repositories.nodes.filter(Boolean).map((r) => r.nameWithOwner),
+    ...user.repositoriesContributedTo.nodes.filter(Boolean).map((r) => r.nameWithOwner),
   ]);
   const perDay = {};
   const seen = new Set();
@@ -93,7 +94,7 @@ async function fetchGitHub(login, year) {
     } while (cursor);
   }
 
-  const publicRepos = user.repositories.nodes.filter((r) => !r.isPrivate);
+  const publicRepos = user.repositories.nodes.filter((r) => r && !r.isPrivate);
   const langTotals = {};
   for (const r of publicRepos) {
     for (const e of r.languages.edges) langTotals[e.node.name] = (langTotals[e.node.name] ?? 0) + e.size;

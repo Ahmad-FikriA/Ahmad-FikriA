@@ -1,7 +1,8 @@
 // Every card on the profile. Each tile:
 //   { key, slot, href?, alt, themed, draw(theme) -> { w, h, bg, stroke?, body, title, desc? } }
 // themed tiles render twice (light/dark); loud tiles once.
-import { ACCENT, INSET, LOUD, WIDTH } from "./theme.mjs";
+import { ACCENT, INSET, LOUD, THEMES, WIDTH } from "./theme.mjs";
+import { icon } from "./icons.mjs";
 import { esc, fmt, label, lines, pill, pills, rect, text, textWidth, wrap } from "./svg.mjs";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -470,25 +471,51 @@ function projects({ profile }) {
 
 function stack({ profile }) {
   const w = WIDTH.full;
-  const colW = (w - I * 2 - 24 * 2) / 3;
+  const gap = 24;
+  const colW = (w - I * 2 - gap * 2) / 3;
+  const perRow = 3;
+  const tileGap = 10;
+  const tileW = (colW - tileGap * (perRow - 1)) / perRow;
+  const tileH = 88;
+  const names = profile.stack.flatMap((g) => g.items.map((it) => it.name));
   return {
     key: "stack",
     slot: "full",
-    alt: `Tech stack: ${profile.stack.flatMap((g) => g.items).join(", ")}`,
+    alt: `Tech stack: ${names.join(", ")}`,
     themed: true,
     draw: (t) => {
-      let maxH = 0;
+      const variant = t === THEMES.dark ? "dark" : "light";
+      let maxRows = 0;
+      let n = 0;
       const cols = profile.stack
-        .map((g, i) => {
-          const x = I + i * (colW + 24);
-          const p = pills(x, 94, g.items, colW, { fill: t.card, color: t.ink, stroke: t.border, size: 12.5, f: "sans6", h: 30, padX: 13 });
-          maxH = Math.max(maxH, p.height);
-          return label(x, 80, g.category, i === 0 ? ACCENT : t.muted) + p.svg;
+        .map((g, ci) => {
+          const x0 = I + ci * (colW + gap);
+          maxRows = Math.max(maxRows, Math.ceil(g.items.length / perRow));
+          const tiles = g.items
+            .map((it, i) => {
+              const x = x0 + (i % perRow) * (tileW + tileGap);
+              const y = 96 + Math.floor(i / perRow) * (tileH + tileGap);
+              const delay = (0.1 + n++ * 0.04).toFixed(2);
+              return (
+                `<g class="fade" style="animation-delay:${delay}s">` +
+                rect(x.toFixed(1), y, tileW.toFixed(1), tileH, t.card, { r: 16, stroke: t.border }) +
+                icon(it.icon, variant, (x + tileW / 2 - 17).toFixed(1), y + 15, 34, variant === "dark" ? it.darkRecolor : undefined) +
+                text((x + tileW / 2).toFixed(1), y + 72, it.name, { f: "sans6", size: 11.5, fill: t.ink, anchor: "middle" }) +
+                `</g>`
+              );
+            })
+            .join("");
+          return label(x0, 80, g.category, ci === 0 ? ACCENT : t.muted) + tiles;
         })
         .join("");
-      const h = 94 + maxH + 30;
-      const body = [label(I, 46, "Stack", t.muted), `<line x1="${I}" y1="60" x2="${w - I}" y2="60" stroke="${t.border}"/>`, `<g class="fade">${cols}</g>`].join("");
-      return { w, h, bg: t.bg, stroke: t.border, body, title: "Tech stack", desc: profile.stack.map((g) => `${g.category}: ${g.items.join(", ")}`).join(". ") };
+      const h = 96 + maxRows * (tileH + tileGap) - tileGap + 30;
+      const body = [
+        label(I, 46, "Stack", t.muted),
+        label(w - I, 46, "Icons: tech-stack-icons.com", t.faint, { anchor: "end", size: 9.5, ls: 1.1 }),
+        `<line x1="${I}" y1="60" x2="${w - I}" y2="60" stroke="${t.border}"/>`,
+        cols,
+      ].join("");
+      return { w, h, bg: t.bg, stroke: t.border, body, title: "Tech stack", desc: profile.stack.map((g) => `${g.category}: ${g.items.map((it) => it.name).join(", ")}`).join(". ") };
     },
   };
 }
