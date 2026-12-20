@@ -1,7 +1,7 @@
 // Every card on the profile. Each tile:
 //   { key, slot, href?, alt, themed, draw(theme) -> { w, h, bg, stroke?, body, title, desc? } }
 // themed tiles render twice (light/dark); loud tiles once.
-import { ACCENT, INSET, LOUD, THEMES, WIDTH } from "./theme.mjs";
+import { COLOR, INSET, LOUD, THEMES, WIDTH } from "./theme.mjs";
 import { icon } from "./icons.mjs";
 import { esc, fmt, label, lines, pill, pills, rect, text, textWidth, wrap } from "./svg.mjs";
 
@@ -34,19 +34,19 @@ function hero({ profile }) {
 
   const body = [
     // decor
-    `<circle class="pop" cx="${w - 128}" cy="128" r="104" fill="${ACCENT}"/>`,
-    `<g transform="rotate(-14 ${w - 244} 244)"><rect class="pop" style="animation-delay:.15s" x="${w - 292}" y="196" width="96" height="96" rx="20" fill="#f0ece4"/></g>`,
-    `<circle cx="${w}" cy="${h}" r="96" fill="#2a2620"/>`,
-    sparkle(w - 128, 128, 26, "#141210", "pop"),
+    `<circle class="pop" cx="${w - 128}" cy="128" r="104" fill="${c.accent}"/>`,
+    `<g transform="rotate(-14 ${w - 244} 244)"><rect class="pop" style="animation-delay:.15s" x="${w - 292}" y="196" width="96" height="96" rx="20" fill="${COLOR.violet}"/></g>`,
+    `<circle cx="${w}" cy="${h}" r="96" fill="${COLOR.pink}"/>`,
+    sparkle(w - 128, 128, 26, c.bg, "pop"),
     // status pill
-    rect(w - I - 8 - statusW, 30, statusW, 30, "#f0ece4", { r: 15 }),
-    `<circle class="dot" cx="${w - I - 8 - statusW + 17}" cy="45" r="4.5" fill="${ACCENT}"/>`,
-    label(w - I - 8 - statusW + 30, 49, status, "#1a1a1a"),
+    rect(w - I - 8 - statusW, 30, statusW, 30, c.ink, { r: 15 }),
+    `<circle class="dot" cx="${w - I - 8 - statusW + 17}" cy="45" r="4.5" fill="${COLOR.violet}"/>`,
+    label(w - I - 8 - statusW + 30, 49, status, COLOR.ink),
     // text
     `<g class="fade">`,
-    label(I + 8, 52, `github.com/${profile.login} · ${profile.location}`, ACCENT),
+    label(I + 8, 52, `github.com/${profile.login} · ${profile.location}`, c.accent),
     text(I + 4, 132, profile.name.first, { f: "serif", size: 76, fill: c.ink }),
-    text(I + 4, 206, profile.name.last, { f: "serif-i", size: 76, fill: ACCENT }),
+    text(I + 4, 206, profile.name.last, { f: "serif-i", size: 76, fill: c.accent }),
     text(I + 8, 246, profile.role, { f: "sans7", size: 19, fill: c.ink }),
     lines(I + 8, tagY, tagLines, 21, { f: "sans4", size: 15, fill: c.text }),
     chips.svg,
@@ -68,7 +68,7 @@ function hero({ profile }) {
 const PAIR_H = 476;
 
 function stats({ profile, stats: s }) {
-  const c = LOUD.vermillion;
+  const c = LOUD.violet;
   const w = WIDTH.half;
   const h = PAIR_H;
   const area = { x: I, y: 196, w: w - I * 2, h: 74 };
@@ -79,7 +79,7 @@ function stats({ profile, stats: s }) {
       const bh = Math.max(3, (v / max) * area.h);
       const x = area.x + i * (bw + 7);
       return (
-        rect(x.toFixed(1), (area.y + area.h - bh).toFixed(1), bw.toFixed(1), bh.toFixed(1), i === s.bestMonth ? "#faf8f3" : "#1a1a1a", { r: 3, cls: "grow", delay: 0.2 + i * 0.04 }) +
+        rect(x.toFixed(1), (area.y + area.h - bh).toFixed(1), bw.toFixed(1), bh.toFixed(1), i === s.bestMonth ? c.accent : c.ink, { r: 3, cls: "grow", delay: 0.2 + i * 0.04 }) +
         text((x + bw / 2).toFixed(1), area.y + area.h + 17, MONTHS[i][0], { f: "mono", size: 10, fill: c.text, anchor: "middle" })
       );
     })
@@ -103,9 +103,9 @@ function stats({ profile, stats: s }) {
     .join("");
 
   const body = [
-    `<circle cx="${w - 40}" cy="54" r="70" fill="none" stroke="#1a1a1a" stroke-opacity=".12" stroke-width="1.5"/>`,
-    `<circle cx="${w - 40}" cy="54" r="46" fill="none" stroke="#1a1a1a" stroke-opacity=".12" stroke-width="1.5"/>`,
-    sparkle(w - 64, 156, 15, "#faf8f3", "pop"),
+    `<circle cx="${w - 40}" cy="54" r="70" fill="none" stroke="${c.ink}" stroke-opacity=".12" stroke-width="1.5"/>`,
+    `<circle cx="${w - 40}" cy="54" r="46" fill="none" stroke="${c.ink}" stroke-opacity=".12" stroke-width="1.5"/>`,
+    sparkle(w - 64, 156, 15, c.accent, "pop"),
     `<g class="fade">`,
     label(I, 48, `GitHub · ${s.year}`, c.text),
     text(I - 3, 140, fmt(s.total), { f: "serif", size: 96, fill: c.ink }),
@@ -126,7 +126,7 @@ function stats({ profile, stats: s }) {
 }
 
 function activity({ profile, stats: s }) {
-  const c = LOUD.cream;
+  const c = LOUD.lime;
   const w = WIDTH.half;
   const h = PAIR_H;
   const pct = s.days.length ? s.activeDays / s.days.length : 0;
@@ -154,7 +154,7 @@ function activity({ profile, stats: s }) {
       const y = hy + d.weekday * step;
       if (!d.count) return rect(x.toFixed(1), y.toFixed(1), cell, cell, c.tile, { r: 1.5 });
       const level = Math.min(1, 0.3 + (d.count / max) * 0.9);
-      return rect(x.toFixed(1), y.toFixed(1), cell, cell, ACCENT, { r: 1.5, opacity: level.toFixed(2) });
+      return rect(x.toFixed(1), y.toFixed(1), cell, cell, c.ink, { r: 1.5, opacity: level.toFixed(2) });
     })
     .join("");
 
@@ -167,7 +167,7 @@ function activity({ profile, stats: s }) {
       const bh = Math.max(4, (v / wmax) * area.h);
       const x = area.x + i * (bw + 10);
       return (
-        rect(x.toFixed(1), (area.y + area.h - bh).toFixed(1), bw.toFixed(1), bh.toFixed(1), i === s.bestDay ? c.ink : "#cfc8b9", { r: 6, cls: "grow", delay: 0.2 + i * 0.05 }) +
+        rect(x.toFixed(1), (area.y + area.h - bh).toFixed(1), bw.toFixed(1), bh.toFixed(1), i === s.bestDay ? c.ink : c.barMuted, { r: 6, cls: "grow", delay: 0.2 + i * 0.05 }) +
         text((x + bw / 2).toFixed(1), area.y + area.h + 18, DAYS[i].slice(0, 3), { f: "mono", size: 10, fill: c.muted, anchor: "middle" })
       );
     })
@@ -175,7 +175,7 @@ function activity({ profile, stats: s }) {
 
   const big = fmt(s.longest);
   const bigW = textWidth(big, 96, "serif");
-  const best = pill(I, 176, `Best day: ${DAYS[s.bestDay]}`, { fill: c.ink, color: "#f2ede3", f: "sans7", size: 15, h: 38, padX: 16 });
+  const best = pill(I, 176, `Best day: ${DAYS[s.bestDay]}`, { fill: c.ink, color: c.bg, f: "sans7", size: 15, h: 38, padX: 16 });
 
   const body = [
     `<path d="M ${w - 150} 30 q 8 -8 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0" stroke="${c.ink}" stroke-opacity=".25" stroke-width="2" fill="none"/>`,
@@ -216,7 +216,7 @@ function languages({ profile, stats: s }) {
     alt: `Top language: ${top.name}`,
     themed: true,
     draw: (t) => {
-      const colors = [ACCENT, t.ink, t.muted, t.faint, t.sand, t.border];
+      const colors = [COLOR.violet, COLOR.lime, COLOR.pink, t.ink, t.muted, t.faint];
       const bar = { x: I, y: 142, w: w - I * 2, h: 14 };
       let x = bar.x;
       const segs = s.languages
@@ -243,12 +243,12 @@ function languages({ profile, stats: s }) {
       const nameW = textWidth(top.name, 68, "serif");
       const dots = Array.from({ length: 18 }, (_, i) => `<circle cx="${w - 250 + (i % 6) * 14}" cy="${34 + Math.floor(i / 6) * 14}" r="2" fill="${t.faint}"/>`).join("");
       const body = [
-        `<circle class="pop" cx="${w - 64}" cy="18" r="92" fill="${ACCENT}"/>`,
+        `<circle class="pop" cx="${w - 64}" cy="18" r="92" fill="${t.deco}"/>`,
         dots,
         `<g class="fade">`,
         label(I, 46, "Top languages · public repos, by code size", t.muted),
         text(I - 2, 114, top.name, { f: "serif", size: 68, fill: t.ink }),
-        text(I + nameW + 14, 114, `${Math.round(top.share * 100)}%`, { f: "sans8", size: 30, fill: ACCENT }),
+        text(I + nameW + 14, 114, `${Math.round(top.share * 100)}%`, { f: "sans8", size: 30, fill: t.accent }),
         `</g>`,
         `<clipPath id="lb"><rect x="${bar.x}" y="${bar.y}" width="${bar.w}" height="${bar.h}" rx="7"/></clipPath>`,
         `<g clip-path="url(#lb)">${rect(bar.x, bar.y, bar.w, bar.h, t.card)}${segs}</g>`,
@@ -276,12 +276,12 @@ function now({ profile }) {
       const tp = pills(I, py, profile.now.topics, 640, { fill: t.card, color: t.ink, stroke: t.border, size: 12.5, f: "sans6", h: 30, padX: 14 });
       const h = py + tp.height + 34;
       const body = [
-        `<g transform="rotate(10 ${w - 102} ${h / 2 - 14})"><rect class="pop" x="${w - 150}" y="${h / 2 - 62}" width="96" height="96" rx="22" fill="${ACCENT}"/></g>`,
+        `<g transform="rotate(10 ${w - 102} ${h / 2 - 14})"><rect class="pop" x="${w - 150}" y="${h / 2 - 62}" width="96" height="96" rx="22" fill="${t.fill}"/></g>`,
         `<g transform="rotate(-8 ${w - 160} ${h / 2 + 26})"><rect class="pop" style="animation-delay:.12s" x="${w - 196}" y="${h / 2 - 10}" width="72" height="72" rx="18" fill="${t.ink}"/></g>`,
-        `<circle class="pop" style="animation-delay:.24s" cx="${w - 74}" cy="${h / 2 + 52}" r="20" fill="${t.sand}"/>`,
-        `<circle class="dot" cx="${I + 5}" cy="44" r="5" fill="${ACCENT}"/>`,
+        `<circle class="pop" style="animation-delay:.24s" cx="${w - 74}" cy="${h / 2 + 52}" r="20" fill="${COLOR.pink}"/>`,
+        `<circle class="dot" cx="${I + 5}" cy="44" r="5" fill="${t.accent}"/>`,
         `<g class="fade">`,
-        label(I + 18, 48, "Now", ACCENT),
+        label(I + 18, 48, "Now", t.accent),
         lines(I, ty, titleLines, 38, { f: "serif", size: 32, fill: t.ink }),
         tp.svg,
         `</g>`,
@@ -333,23 +333,23 @@ function experience({ profile, portfolio }) {
           const top = y;
           y += j.height;
           const dot = i === 0
-            ? `<circle cx="${I + 6}" cy="${top - 5}" r="6" fill="${ACCENT}"/>`
+            ? `<circle cx="${I + 6}" cy="${top - 5}" r="6" fill="${t.accent}"/>`
             : `<circle cx="${I + 6}" cy="${top - 5}" r="5" fill="${t.bg}" stroke="${t.faint}" stroke-width="2"/>`;
           return (
             dot +
             text(I + 28, top, j.role, { f: "sans7", size: 16, fill: t.ink }) +
             text(I + 28, top + 21, j.company, { f: "sans4", size: 13, fill: t.text }) +
-            label(I + 28, top + 41, `${j.employmentType} · ${j.period}`, ACCENT, { size: 9.5, ls: 1.1 }) +
+            label(I + 28, top + 41, `${j.employmentType} · ${j.period}`, t.accent, { size: 9.5, ls: 1.1 }) +
             lines(I + 28, top + 63, j.desc, 18, { f: "sans4", size: 12.5, fill: t.muted })
           );
         })
         .join("");
       const lineEnd = 102 + jobs.slice(0, -1).reduce((a, j) => a + j.height, 0) - 5;
       const body = [
-        `<circle cx="${w}" cy="${h}" r="70" fill="${ACCENT}"/>`,
-        sparkle(w - 30, h - 30, 9, "#faf8f3"),
+        `<circle cx="${w}" cy="${h}" r="70" fill="${t.deco}"/>`,
+        sparkle(w - 30, h - 30, 9, t.ink),
         label(I, 46, "Experience", t.muted),
-        text(w - I, 58, String(portfolio.workExperience.length), { f: "serif", size: 44, fill: ACCENT, anchor: "end" }),
+        text(w - I, 58, String(portfolio.workExperience.length), { f: "serif", size: 44, fill: t.accent, anchor: "end" }),
         label(w - I - 34, 52, typeLine, t.muted, { anchor: "end", size: 9.5, ls: 1.1 }),
         `<line x1="${I + 6}" y1="97" x2="${I + 6}" y2="${lineEnd}" stroke="${t.border}" stroke-width="2"/>`,
         `<g class="fade">${items}</g>`,
@@ -367,7 +367,7 @@ function experience({ profile, portfolio }) {
     draw: (t) => {
       const nameY = 92;
       const afterName = nameY + (edu.nameLines.length - 1) * 32;
-      const gpa = pill(I, afterName + 44, ed.detail, { fill: ACCENT, color: "#1a1a1a", f: "sans7", size: 12, h: 26 });
+      const gpa = pill(I, afterName + 44, ed.detail, { fill: t.fill, color: t.onFill, f: "sans7", size: 12, h: 26 });
       const coursesY = afterName + 104;
       const courses = pills(I, coursesY, ed.courses, w - I * 2, { fill: t.card, color: t.text, stroke: t.border, size: 11, f: "sans6", h: 24, padX: 10 }, 6);
       let cy = coursesY + courses.height + 58;
@@ -384,9 +384,9 @@ function experience({ profile, portfolio }) {
         .join("");
       const body = [
         label(I, 46, "Education", t.muted),
-        label(w - I, 46, ed.period, ACCENT, { anchor: "end", size: 9.5, ls: 1.1 }),
+        label(w - I, 46, ed.period, t.accent, { anchor: "end", size: 9.5, ls: 1.1 }),
         `<g class="fade">`,
-        `<rect x="${I}" y="${nameY - 26}" width="3" height="${afterName - nameY + 34}" rx="1.5" fill="${ACCENT}"/>`,
+        `<rect x="${I}" y="${nameY - 26}" width="3" height="${afterName - nameY + 34}" rx="1.5" fill="${t.accent}"/>`,
         lines(I + 14, nameY, edu.nameLines, 32, { f: "serif", size: 28, fill: t.ink }),
         text(I, afterName + 30, ed.program, { f: "sans6", size: 14, fill: t.text }),
         gpa.svg,
@@ -418,7 +418,7 @@ function sectionHeader(key, eyebrow, title, right, href) {
     draw: (t) => ({
       w, h, bg: t.bg, stroke: t.border, title,
       body: [
-        label(I, 40, eyebrow, ACCENT),
+        label(I, 40, eyebrow, t.accent),
         text(I - 1, 74, title, { f: "serif", size: 32, fill: t.ink }),
         label(w - I, 66, right, t.muted, { anchor: "end" }),
       ].join(""),
@@ -430,9 +430,9 @@ function projects({ profile }) {
   const w = WIDTH.half;
   const h = 262;
   const bands = [
-    () => ({ bg: ACCENT, fg: "#1a1a1a", badge: "#1a1a1a", arrow: "#faf8f3" }),
+    () => ({ bg: COLOR.violet, fg: "#f7f5ff", badge: COLOR.lime, arrow: COLOR.ink }),
     (t) => ({ bg: t.ink, fg: t.bg, badge: t.bg, arrow: t.ink }),
-    (t) => ({ bg: t.sand, fg: t.ink, badge: t.ink, arrow: t.bg }),
+    () => ({ bg: COLOR.lime, fg: COLOR.ink, badge: COLOR.ink, arrow: COLOR.lime }),
   ];
   const header = sectionHeader("h-projects", "Selected projects", "Featured work", `${String(profile.projects.length).padStart(2, "0")} projects`, profile.links.website);
   const tiles = profile.projects.map((p, idx) => ({
@@ -457,8 +457,8 @@ function projects({ profile }) {
         text(I, 138, p.title, { f: "sans8", size: 20, fill: t.ink }),
         lines(I, 162, desc, 19, { f: "sans4", size: 13, fill: t.text }),
         label(I, h - 26, p.tags.join(" · "), t.muted, { size: 9.5, ls: 1 }),
-        rect(w - I - bw, h - 44, bw, 24, live ? ACCENT : "none", { r: 12, stroke: live ? undefined : t.border }),
-        label(w - I - bw + 12, h - 28, badge, live ? "#1a1a1a" : t.muted, { size: 10, ls: 1.2 }),
+        rect(w - I - bw, h - 44, bw, 24, live ? t.fill : "none", { r: 12, stroke: live ? undefined : t.border }),
+        label(w - I - bw + 12, h - 28, badge, live ? t.onFill : t.muted, { size: 10, ls: 1.2 }),
         `</g>`,
       ].join("");
       return { w, h, bg: t.bg, stroke: t.border, body, title: p.title, desc: p.description };
@@ -505,7 +505,7 @@ function stack({ profile }) {
               );
             })
             .join("");
-          return label(x0, 80, g.category, ci === 0 ? ACCENT : t.muted) + tiles;
+          return label(x0, 80, g.category, ci === 0 ? t.accent : t.muted) + tiles;
         })
         .join("");
       const h = 96 + maxRows * (tileH + tileGap) - tileGap + 30;
@@ -539,12 +539,12 @@ function connect({ profile }) {
     alt: it.name,
     themed: !it.loud,
     draw: (t) => {
-      const bg = it.loud ? ACCENT : t.bg;
-      const ink = it.loud ? "#1a1a1a" : t.ink;
+      const bg = it.loud ? COLOR.violet : t.bg;
+      const ink = it.loud ? "#f7f5ff" : t.ink;
       const size = textWidth(it.value, 14, "sans7") > w - 44 ? 12 : 14;
       const body = [
-        label(22, 40, it.name, it.loud ? "#1a1a1a" : t.muted),
-        arrowBadge(w - 34, 34, it.loud ? "#1a1a1a" : t.card, it.loud ? "#faf8f3" : t.ink),
+        label(22, 40, it.name, it.loud ? "#e2dbff" : t.muted),
+        arrowBadge(w - 34, 34, it.loud ? COLOR.lime : t.card, it.loud ? COLOR.ink : t.ink),
         text(22, 84, it.value, { f: "sans7", size, fill: ink }),
       ].join("");
       return { w, h, bg, stroke: it.loud ? undefined : t.border, body, title: it.name, desc: it.value };
@@ -557,11 +557,11 @@ function footer({ profile, stats: s }) {
   const w = WIDTH.full;
   const h = 170;
   const body = [
-    `<circle class="pop" cx="${w - 90}" cy="${h + 10}" r="120" fill="${ACCENT}"/>`,
-    `<g transform="rotate(12 ${w - 164} 62)"><rect class="pop" style="animation-delay:.15s" x="${w - 196}" y="30" width="64" height="64" rx="16" fill="#f0ece4"/></g>`,
+    `<circle class="pop" cx="${w - 90}" cy="${h + 10}" r="120" fill="${COLOR.violet}"/>`,
+    `<g transform="rotate(12 ${w - 164} 62)"><rect class="pop" style="animation-delay:.15s" x="${w - 196}" y="30" width="64" height="64" rx="16" fill="${COLOR.lime}"/></g>`,
     `<g class="fade">`,
-    label(I + 8, 50, "Get in touch", ACCENT),
-    `<text class="f-serif" x="${I + 6}" y="104" font-size="44" fill="${c.ink}">Let&#39;s build something <tspan class="f-serif-i" fill="${ACCENT}">together.</tspan></text>`,
+    label(I + 8, 50, "Get in touch", c.accent),
+    `<text class="f-serif" x="${I + 6}" y="104" font-size="44" fill="${c.ink}">Let&#39;s build something <tspan class="f-serif-i" fill="${c.accent}">together.</tspan></text>`,
     label(I + 8, 140, `${profile.links.email} · cards refreshed daily · ${s.asOf}`, c.muted, { size: 10 }),
     `</g>`,
   ].join("");

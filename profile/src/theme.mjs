@@ -1,25 +1,31 @@
 // Design tokens. Matches the portfolio site (amdfikriasq.vercel.app):
 // cream / ink surfaces, one vermillion accent, DM Serif Display headings.
 
-export const ACCENT = "#ff4d1c";
+// Cool, low-glare palette: violet + lime accents, soft pink for decoration,
+// on warm-neutral surfaces.
+export const COLOR = { violet: "#5b3ff0", lime: "#d4f26e", pink: "#f490b4", ink: "#141414", cream: "#f5f2eb" };
 
 // Neutral cards follow the viewer's GitHub theme (rendered twice: -light / -dark).
+//   accent: small text, dots, lines    fill / onFill: solid accent shapes and the text on them
+//   deco: large decorative shapes
 export const THEMES = {
   light: {
-    bg: "#faf8f3", card: "#f2ede3", sand: "#e5e1d6", border: "#d5d2c8",
-    faint: "#bbb9b0", muted: "#6f6c66", text: "#3a3834", ink: "#1a1a1a", accent: ACCENT,
+    bg: "#f7f5f0", card: "#efece5", sand: "#e6e2d9", border: "#dedad1",
+    faint: "#b9b6ae", muted: "#6c6a64", text: "#3d3b37", ink: COLOR.ink,
+    accent: COLOR.violet, fill: COLOR.violet, onFill: COLOR.cream, deco: COLOR.lime,
   },
   dark: {
-    bg: "#100e0c", card: "#191613", sand: "#2a251f", border: "#2e2a24",
-    faint: "#4a453e", muted: "#8f8a82", text: "#cfc9bf", ink: "#f0ece4", accent: ACCENT,
+    bg: "#121212", card: "#1b1b1b", sand: "#262626", border: "#2a2a2a",
+    faint: "#4a4a4a", muted: "#8e8b85", text: "#cfccc5", ink: "#f4f1ea",
+    accent: COLOR.lime, fill: COLOR.lime, onFill: COLOR.ink, deco: COLOR.violet,
   },
 };
 
 // Loud cards look the same in both themes.
 export const LOUD = {
-  night: { bg: "#141210", border: "#2a2620", ink: "#f0ece4", text: "#cfc9bf", muted: "#8f8a82", tile: "#1e1b17", accent: ACCENT },
-  vermillion: { bg: ACCENT, border: "#e8441a", ink: "#1a1a1a", text: "#2a0d04", muted: "#5c1a07", tile: "rgba(26,26,26,0.1)", accent: "#faf8f3" },
-  cream: { bg: "#f2ede3", border: "#d5d2c8", ink: "#1a1a1a", text: "#3a3834", muted: "#6f6c66", tile: "#e5e1d6", accent: ACCENT },
+  night: { bg: COLOR.ink, border: "#262626", ink: "#f4f1ea", text: "#cbc8c1", muted: "#8e8b85", tile: "#1f1f1f", accent: COLOR.lime },
+  violet: { bg: COLOR.violet, ink: "#f7f5ff", text: "#e2dbff", muted: "#c3b7ff", tile: "rgba(255,255,255,0.12)", accent: COLOR.lime },
+  lime: { bg: COLOR.lime, ink: COLOR.ink, text: "#2d3511", muted: "#56622b", tile: "rgba(20,20,20,0.08)", accent: COLOR.violet, barMuted: "rgba(20,20,20,0.16)" },
 };
 
 // Layout: README rows are 900 units wide. Every SVG carries 8 units of
