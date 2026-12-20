@@ -1,6 +1,7 @@
 // Renders every profile card to dist/cards/ and writes the root README.md.
 //   GH_TOKEN=$(gh auth token) node src/index.mjs   live data
 //   node src/index.mjs --offline                   cached data only
+import { createHash } from "node:crypto";
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { buildTiles } from "./cards.mjs";
 import { loadData } from "./data.mjs";
@@ -16,12 +17,15 @@ const ctx = await loadData({ offline });
 const tiles = buildTiles(ctx);
 
 await mkdir(DIST, { recursive: true });
-const written = new Set();
+// file -> short content hash, used as the cache-buster so GitHub's image
+// proxy fetches a card again whenever it changes.
+const written = new Map();
 for (const tile of tiles) {
   const variants = tile.themed ? Object.entries(THEMES).map(([name, t]) => [`${tile.key}-${name}.svg`, t]) : [[`${tile.key}.svg`, null]];
   for (const [file, theme] of variants) {
-    await writeFile(new URL(file, DIST), await card(tile.draw(theme)));
-    written.add(file);
+    const svg = await card(tile.draw(theme));
+    await writeFile(new URL(file, DIST), svg);
+    written.set(file, createHash("sha256").update(svg).digest("hex").slice(0, 10));
   }
 }
 // Remove cards that no longer exist.
@@ -31,13 +35,13 @@ for (const file of await readdir(DIST)) {
 
 // README: tiles flow left to right; widths add up to 100% per row. No
 // whitespace between them, or GitHub inserts gaps.
-const v = Date.parse(ctx.stats.asOf) / 864e5; // cache-buster per day
+const src = (file) => `${REL}/${file}?v=${written.get(file)}`;
 const img = (tile) => {
   const width = SLOT[tile.slot];
   const alt = esc(tile.alt);
   const inner = tile.themed
-    ? `<picture><source media="(prefers-color-scheme: dark)" srcset="${REL}/${tile.key}-dark.svg?v=${v}"><img src="${REL}/${tile.key}-light.svg?v=${v}" width="${width}" alt="${alt}"></picture>`
-    : `<img src="${REL}/${tile.key}.svg?v=${v}" width="${width}" alt="${alt}">`;
+    ? `<picture><source media="(prefers-color-scheme: dark)" srcset="${src(`${tile.key}-dark.svg`)}"><img src="${src(`${tile.key}-light.svg`)}" width="${width}" alt="${alt}"></picture>`
+    : `<img src="${src(`${tile.key}.svg`)}" width="${width}" alt="${alt}">`;
   return tile.href ? `<a href="${esc(tile.href)}">${inner}</a>` : inner;
 };
 
