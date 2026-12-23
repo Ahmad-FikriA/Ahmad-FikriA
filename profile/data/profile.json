@@ -36,19 +36,42 @@
   },
   "projects": [
     {
-      "key": "enquiry-studio",
-      "title": "Enquiry Studio",
-      "description": "Human-in-the-loop AI workflow that turns inbound business enquiries into validated, CRM-matched records.",
+      "key": "ppe-detection",
+      "group": "ml",
+      "title": "PPE Detection",
+      "description": "YOLO11n vs YOLO11s on construction-site safety gear: per-class results, failure cases and speed trade-offs.",
       "tags": [
-        "Structured outputs",
-        "Idempotency",
-        "Audit trails"
+        "YOLO11",
+        "PyTorch",
+        "Computer vision"
       ],
+      "metric": {
+        "value": "0.774",
+        "label": "mAP50-95 · test"
+      },
       "badge": "Repo",
-      "href": "https://github.com/Ahmad-FikriA/beda-ai-enquiry-system"
+      "href": "https://github.com/Ahmad-FikriA/ppe-detection"
+    },
+    {
+      "key": "food-scanner",
+      "group": "ml",
+      "title": "Indonesian Food Scanner",
+      "description": "Custom-trained YOLOv8 model that detects 29 foods in a photo and estimates calories and macros per dish.",
+      "tags": [
+        "YOLOv8",
+        "PyTorch",
+        "Flask"
+      ],
+      "metric": {
+        "value": "0.864",
+        "label": "mAP50 · validation"
+      },
+      "badge": "Repo",
+      "href": "https://github.com/Ahmad-FikriA/ai_food_detection"
     },
     {
       "key": "resbot",
+      "group": "ml",
       "title": "ResBot",
       "description": "Bilingual RAG assistant that answers HR questions from internal documents, with citations and guardrails.",
       "tags": [
@@ -60,7 +83,21 @@
       "href": "https://github.com/Ahmad-FikriA/hr-chatbot"
     },
     {
+      "key": "enquiry-studio",
+      "group": "ml",
+      "title": "Enquiry Studio",
+      "description": "Human-in-the-loop AI workflow that turns inbound business enquiries into validated, CRM-matched records.",
+      "tags": [
+        "Structured outputs",
+        "Idempotency",
+        "Audit trails"
+      ],
+      "badge": "Repo",
+      "href": "https://github.com/Ahmad-FikriA/beda-ai-enquiry-system"
+    },
+    {
       "key": "mantis",
+      "group": "software",
       "title": "MANTIS",
       "description": "Industrial maintenance platform for field technicians: GPS-verified work orders, QR scanning, SAP sync.",
       "tags": [
@@ -73,6 +110,7 @@
     },
     {
       "key": "alfikri-motor",
+      "group": "software",
       "title": "Alfikri Motor",
       "description": "Digital showroom for a local used-car business, with a searchable catalog and admin workflows.",
       "tags": [

@@ -434,8 +434,12 @@ function projects({ profile }) {
     (t) => ({ bg: t.ink, fg: t.bg, badge: t.bg, arrow: t.ink }),
     () => ({ bg: COLOR.lime, fg: COLOR.ink, badge: COLOR.ink, arrow: COLOR.lime }),
   ];
-  const header = sectionHeader("h-projects", "Selected projects", "Featured work", `${String(profile.projects.length).padStart(2, "0")} projects`, profile.links.website);
-  const tiles = profile.projects.map((p, idx) => ({
+  // Each group gets its own header; a group's cards should come in pairs to fill the row.
+  const groups = [
+    { id: "ml", key: "h-projects-ml", eyebrow: "Featured work", title: "AI & machine learning" },
+    { id: "software", key: "h-projects-software", eyebrow: "More featured work", title: "Web & mobile" },
+  ];
+  const tile = (p, idx) => ({
     key: `project-${p.key}`,
     slot: "half",
     href: p.href,
@@ -452,6 +456,7 @@ function projects({ profile }) {
         `<circle cx="${w - 64}" cy="102" r="48" fill="none" stroke="${band.fg}" stroke-opacity=".18" stroke-width="1.5"/>`,
         `<circle cx="${w - 64}" cy="102" r="28" fill="none" stroke="${band.fg}" stroke-opacity=".18" stroke-width="1.5"/>`,
         text(I + 2, 84, p.title[0], { f: "serif", size: 66, fill: band.fg }),
+        p.metric ? text(I + 74, 62, p.metric.value, { f: "sans8", size: 30, fill: band.fg }) + text(I + 75, 83, p.metric.label, { f: "mono5", size: 11, fill: band.fg }) : "",
         arrowBadge(w - 40, 40, band.badge, band.arrow),
         `<g class="fade">`,
         text(I, 138, p.title, { f: "sans8", size: 20, fill: t.ink }),
@@ -463,8 +468,12 @@ function projects({ profile }) {
       ].join("");
       return { w, h, bg: t.bg, stroke: t.border, body, title: p.title, desc: p.description };
     },
-  }));
-  return [header, ...tiles];
+  });
+  return groups.flatMap((g) => {
+    const items = profile.projects.filter((p) => p.group === g.id);
+    const count = `${String(items.length).padStart(2, "0")} projects`;
+    return [sectionHeader(g.key, g.eyebrow, g.title, count, profile.links.website), ...items.map((p) => tile(p, profile.projects.indexOf(p)))];
+  });
 }
 
 // ─── Stack ───────────────────────────────────────────────────────────────
